@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: ingressos-broker
+    ports:
+      - "5672:5672"   # Porta de comunicação da aplicação (AMQP)
+      - "15672:15672" # Porta do painel visual do RabbitMQ
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  redis:
+    image: redis:alpine
+    container_name: ingressos-cache
+    ports:
+      - "6379:6379"
